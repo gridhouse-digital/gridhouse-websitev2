@@ -63,6 +63,7 @@ export default function MobileNav({ open, onClose }: Props) {
       aria-modal="true"
       aria-label="Site navigation"
       aria-hidden={!open}
+      inert={!open ? true : undefined}
     >
       <button
         type="button"

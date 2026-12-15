@@ -101,7 +101,15 @@ function InlinePlayer({
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}
-        />
+        >
+          <track
+            kind="captions"
+            srcLang="en"
+            src="/captions/gridhouse-compliance-demo.en.vtt"
+            label="English"
+            default
+          />
+        </video>
         {playing ? null : (
           <button
             type="button"
@@ -254,7 +262,15 @@ function DemoModal({
           poster={POSTER_SRC}
           src={VIDEO_SRC}
           aria-label="Gridhouse Compliance product demo"
-        />
+        >
+          <track
+            kind="captions"
+            srcLang="en"
+            src="/captions/gridhouse-compliance-demo.en.vtt"
+            label="English"
+            default
+          />
+        </video>
       </div>
     </div>
   );

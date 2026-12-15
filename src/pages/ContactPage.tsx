@@ -51,9 +51,9 @@ export default function ContactPage() {
             </article>
             <article className="bg-accent text-ink p-6 flex flex-col gap-3">
               <span className="text-mono-label">DIRECT CHANNEL</span>
-              <h3 className="text-display-sm font-display font-light leading-tight">
+              <h2 className="text-display-sm font-display font-light leading-tight">
                 Skip the form. Email the founder.
-              </h3>
+              </h2>
               <a
                 href="mailto:hello@gridhouse.digital"
                 className="text-ink text-base font-normal underline underline-offset-4 decoration-ink/40 hover:decoration-ink py-2 -my-2"
