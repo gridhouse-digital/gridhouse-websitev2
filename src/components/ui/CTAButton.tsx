@@ -36,13 +36,13 @@ const VARIANTS: Record<Variant, string> = {
   primary:
     "bg-accent text-ink hover:bg-accent/90 hover:shadow-glow-accent-subtle focus-visible:ring-2 focus-visible:ring-accent/60",
   secondary:
-    "border border-white/30 text-white hover:bg-white/5 hover:border-white/60 focus-visible:ring-2 focus-visible:ring-white/40",
+    "border cta-secondary text-white hover:bg-white/5 hover:border-white/60 focus-visible:ring-2 focus-visible:ring-white/40",
   ghost:
     "text-white/70 hover:text-white focus-visible:ring-2 focus-visible:ring-white/40",
 };
 
 const BASE =
-  "group inline-flex items-center gap-2 px-5 py-3.5 min-h-[44px] text-mono-label rounded-none transition-all duration-300 active:translate-y-px outline-none focus-visible:outline-none";
+  "cta-focus group inline-flex items-center gap-2 px-5 py-3.5 min-h-[44px] text-mono-label rounded-none transition-all duration-300 active:translate-y-px outline-none";
 
 export default function CTAButton(props: Props) {
   const { children, variant = "primary", icon, className = "" } = props;

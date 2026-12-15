@@ -75,9 +75,9 @@ export default function ContactFormPanel({
     return (
       <div className="border border-success-deep/30 bg-success-deep/5 p-10 flex flex-col gap-4" role="status" aria-live="polite">
         <TerminalLabel variant="accent">REQUEST RECEIVED</TerminalLabel>
-        <h3 className="text-white text-display-sm font-display font-light">
+        <h2 className="text-white text-display-sm font-display font-light">
           Intake confirmed.
-        </h3>
+        </h2>
         <p className="text-white/70 text-body-md font-normal">
           Thanks — we'll respond within 24 hours from{" "}
           <span className="text-accent">hello@gridhouse.digital</span>.

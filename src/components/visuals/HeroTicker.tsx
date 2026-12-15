@@ -62,7 +62,7 @@ export default function HeroTicker() {
                     <Icon icon={item.icon} className="w-4 h-4 shrink-0" aria-hidden />
                   )}
                   <span>{item.name}</span>
-                  <span className="text-white/20 ml-4">/</span>
+                  <span className="text-white/20 ml-4" aria-hidden="true">/</span>
                 </span>
               ))}
             </div>

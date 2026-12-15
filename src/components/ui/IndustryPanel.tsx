@@ -44,9 +44,9 @@ export default function IndustryPanel({ industry }: Props) {
           <TerminalLabel variant={featured ? "accent" : "muted"}>
             SECTOR / {industry.id}
           </TerminalLabel>
-          <h3 className="text-white text-display-sm font-display font-light leading-tight transition-colors group-hover:text-accent">
+          <h2 className="text-white text-display-sm font-display font-light leading-tight transition-colors group-hover:text-accent">
             {industry.name}
-          </h3>
+          </h2>
           {featured && (
             <span className="text-mono-label text-accent">PRIORITY FOCUS</span>
           )}

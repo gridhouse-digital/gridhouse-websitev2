@@ -17,9 +17,9 @@ export default function ProcessStep({ phase, isLast = false }: Props) {
       </div>
       <div className="pb-12">
         <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-          <h3 className="text-white text-display-sm font-display font-light">
+          <h2 className="text-white text-display-sm font-display font-light">
             {phase.name}
-          </h3>
+          </h2>
           <StatusBadge label={phase.output} variant="muted" />
         </div>
         <p className="text-white/70 text-body-md font-normal max-w-2xl">

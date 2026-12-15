@@ -35,9 +35,9 @@ export default function ProcessPage() {
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-20 border border-white/10 bg-white/[0.02] p-6 flex flex-col gap-4">
               <TerminalLabel variant="accent">AI / IMPACT</TerminalLabel>
-              <h3 className="text-white text-display-sm font-display font-light leading-tight">
+              <h2 className="text-white text-display-sm font-display font-light leading-tight">
                 How AI changes the delivery process.
-              </h3>
+              </h2>
               <ul className="flex flex-col gap-3 mt-2">
                 {AI_DELIVERY_NOTES.map((note) => (
                   <li

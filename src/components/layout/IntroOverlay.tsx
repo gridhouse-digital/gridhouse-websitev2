@@ -21,6 +21,19 @@ export default function IntroOverlay() {
   const barFillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const onDismiss = () => {
+      try {
+        sessionStorage.setItem(SESSION_KEY, "1");
+      } catch {
+        /* private mode */
+      }
+      setVisible(false);
+    };
+    window.addEventListener("gh-dismiss-intro", onDismiss);
+    return () => window.removeEventListener("gh-dismiss-intro", onDismiss);
+  }, []);
+
+  useEffect(() => {
     if (!visible) return;
 
     if (reduced) {
@@ -82,33 +95,49 @@ export default function IntroOverlay() {
 
   if (!visible) return null;
 
+  const dismiss = () => {
+    try {
+      sessionStorage.setItem(SESSION_KEY, "1");
+    } catch {
+      /* private mode */
+    }
+    setVisible(false);
+  };
+
   return (
     <div
       ref={overlayRef}
       data-gh-intro=""
-      className="theme-fixed-dark fixed inset-0 z-[200] bg-ink-deep flex flex-col items-center justify-center gap-10 pointer-events-all"
-      aria-hidden="true"
+      className="theme-fixed-dark fixed inset-0 z-[200] bg-ink-deep"
     >
-      <img
-        ref={logoRef}
-        src="/gridhouse-logo.svg"
-        alt=""
-        className="h-10 sm:h-14 w-auto opacity-0"
-        draggable={false}
-      />
-
-      <p ref={taglineRef} className="text-mono-label text-white/55 opacity-0">
-        Operational systems, designed around the work
-      </p>
-
+      <button type="button" className="skip-link" onClick={dismiss}>
+        Skip intro
+      </button>
       <div
-        ref={barRef}
-        className="w-48 sm:w-64 h-px bg-white/10 relative overflow-hidden opacity-0"
+        aria-hidden="true"
+        className="flex h-full flex-col items-center justify-center gap-10"
       >
-        <div
-          ref={barFillRef}
-          className="absolute inset-y-0 left-0 right-0 bg-accent origin-left scale-x-0"
+        <img
+          ref={logoRef}
+          src="/gridhouse-logo.svg"
+          alt=""
+          className="h-10 sm:h-14 w-auto opacity-0"
+          draggable={false}
         />
+
+        <p ref={taglineRef} className="text-mono-label text-white/55 opacity-0">
+          Operational systems, designed around the work
+        </p>
+
+        <div
+          ref={barRef}
+          className="w-48 sm:w-64 h-px bg-white/10 relative overflow-hidden opacity-0"
+        >
+          <div
+            ref={barFillRef}
+            className="absolute inset-y-0 left-0 right-0 bg-accent origin-left scale-x-0"
+          />
+        </div>
       </div>
     </div>
   );

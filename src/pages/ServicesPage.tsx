@@ -79,9 +79,9 @@ export default function ServicesPage() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <Icon icon={pkg.icon} className="w-7 h-7 text-accent" aria-hidden />
-                <h3 className="text-white text-base font-display font-light leading-snug">
+                <h2 className="text-white text-base font-display font-light leading-snug">
                   {pkg.label}
-                </h3>
+                </h2>
                 <p className="text-white/50 text-sm font-normal flex-1">{pkg.description}</p>
                 <div className="flex flex-wrap gap-2 pt-2 border-t border-white/10">
                   {pkg.moduleCodes.map((code) => (

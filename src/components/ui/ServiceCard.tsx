@@ -41,9 +41,9 @@ export default function ServiceCard({ service }: Props) {
           <TerminalLabel variant={featured ? "accent" : undefined}>
             MODULE / {service.id}
           </TerminalLabel>
-          <h3 className="text-white text-display-sm font-display font-light leading-tight transition-colors group-hover:text-accent">
+          <h2 className="text-white text-display-sm font-display font-light leading-tight transition-colors group-hover:text-accent">
             {service.title}
-          </h3>
+          </h2>
         </div>
 
         <div className="lg:col-span-5 flex flex-col gap-6">

@@ -21,9 +21,9 @@ export default function InsightCard({ insight }: Props) {
           {insight.status.toUpperCase()}
         </span>
       </div>
-      <h3 className="text-white text-lg font-display font-light leading-snug">
+      <h2 className="text-white text-lg font-display font-light leading-snug">
         {insight.title}
-      </h3>
+      </h2>
       <p className="text-white/70 text-body-sm font-normal flex-1">{insight.excerpt}</p>
       <div className="flex items-center justify-between border-t border-white/10 pt-3">
         <span className="text-mono-label text-white/55">{insight.readTime ? `${insight.readTime} read` : insight.category}</span>

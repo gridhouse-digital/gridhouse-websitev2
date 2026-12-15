@@ -45,9 +45,9 @@ export default function CaseStudyCard({ caseStudy }: Props) {
         {caseStudy.clientLabel && (
           <span className="text-mono-label text-white/55">{caseStudy.clientLabel.toUpperCase()}</span>
         )}
-        <h3 className="text-white text-lg font-display font-light leading-snug">
+        <h2 className="text-white text-lg font-display font-light leading-snug">
           {caseStudy.title}
-        </h3>
+        </h2>
         <p className="text-white/70 text-body-sm font-normal">{caseStudy.problem}</p>
         {caseStudy.evidenceBasis && (
           <p className="border-l border-accent/40 pl-3 text-xs font-normal text-white/60">
