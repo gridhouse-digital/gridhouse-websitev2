@@ -143,14 +143,13 @@ export default function ProductDetailPage() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         "[data-hero-item]",
-        { y: 28, opacity: 0 },
+        { y: 16, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
-          stagger: 0.1,
-          ease: "expo.out",
-          delay: 0.15,
+          duration: 0.4,
+          stagger: 0,
+          ease: "power2.out",
         },
       );
     }, heroRef);
@@ -179,7 +178,7 @@ export default function ProductDetailPage() {
               data-hero-item
             >
               <TerminalLabel variant="accent">
-                {DETAIL.eyebrow.toUpperCase()}
+                {DETAIL.eyebrow}
               </TerminalLabel>
               {product && (
                 <StatusBadge label={product.status} variant="active" />

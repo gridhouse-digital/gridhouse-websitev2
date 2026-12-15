@@ -10,7 +10,7 @@ export default function ProcessStep({ phase, isLast = false }: Props) {
   return (
     <div className="relative grid grid-cols-[3rem_1fr] gap-6">
       <div className="flex flex-col items-center">
-        <div className="w-10 h-10 border border-accent/60 bg-ink flex items-center justify-center text-mono-label text-accent">
+        <div className="w-11 h-11 flex items-center justify-center font-display text-lg" style={{ color: "var(--gh-text)" }}>
           {phase.id}
         </div>
         {!isLast && <div className="flex-1 w-px bg-white/10 my-2" />}
@@ -25,11 +25,9 @@ export default function ProcessStep({ phase, isLast = false }: Props) {
         <p className="text-white/70 text-body-md font-normal max-w-2xl">
           {phase.action}
         </p>
-        <div className="mt-4 inline-flex items-center gap-2 text-mono-label text-white/55 border border-white/10 px-3 py-1.5">
-          <span className="text-accent">/</span>
-          <span>OUTPUT</span>
-          <span className="text-white/70">{phase.output}</span>
-        </div>
+        <p className="mt-4 gh-caption">
+          Output <span style={{ color: "var(--gh-text)" }}>{phase.output}</span>
+        </p>
       </div>
     </div>
   );

@@ -61,38 +61,24 @@ export default function ServicesPage() {
       {/* Where to start */}
       <section className="px-4 sm:px-6 md:px-12 py-10 border-b border-white/10 bg-white/[0.01]">
         <div className="max-w-rail mx-auto flex flex-col gap-6">
-          <div className="flex items-center gap-3">
-            <span className="text-mono-label text-white/55">WHERE TO START /</span>
-            <span className="text-mono-label text-accent">THREE COMMON ENTRY POINTS</span>
-          </div>
+          <h2 className="font-display text-display-md" style={{ color: "var(--gh-text)" }}>Where to start</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5">
-            {STARTER_PACKAGES.map((pkg, i) => (
+            {STARTER_PACKAGES.map((pkg) => (
               <Link
                 key={pkg.label}
                 to="/contact"
                 className="group bg-ink p-6 flex flex-col gap-4 hover:bg-white/[0.03] transition-colors relative overflow-hidden"
               >
-                <span
-                  aria-hidden
-                  className="font-display font-light text-display-numeral text-white/[0.06] absolute top-3 right-5 select-none"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <Icon icon={pkg.icon} className="w-7 h-7 text-accent" aria-hidden />
+                <Icon icon={pkg.icon} className="w-7 h-7" style={{ color: "var(--gh-link)" }} aria-hidden />
                 <h3 className="text-white text-base font-display font-light leading-snug">
                   {pkg.label}
                 </h3>
                 <p className="text-white/50 text-sm font-normal flex-1">{pkg.description}</p>
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-white/10">
-                  {pkg.moduleCodes.map((code) => (
-                    <span key={code} className="text-mono-label text-accent border border-accent/20 px-2 py-0.5">
-                      {code}
-                    </span>
-                  ))}
-                </div>
-                <span className="text-mono-label text-accent group-hover:text-accent inline-flex items-center gap-1.5 transition-colors border-b border-accent/0 group-hover:border-accent/40 pb-px w-fit">
+                <p className="gh-caption pt-2 border-t" style={{ borderColor: "var(--gh-line)" }}>
+                  {pkg.moduleCodes.join(", ")}
+                </p>
+                <span className="gh-link inline-flex items-center min-h-11 w-fit">
                   Scope this package
-                  <Icon icon="solar:arrow-right-linear" className="w-3 h-3" aria-hidden />
                 </span>
               </Link>
             ))}
@@ -102,10 +88,9 @@ export default function ServicesPage() {
 
       <section className="px-4 sm:px-6 md:px-12 py-12">
         <div className="max-w-rail mx-auto">
-          <div className="flex items-center gap-4 mb-8">
-            <span className="text-mono-label text-white/55">FULL MODULE INVENTORY</span>
-            <span className="flex-1 h-px bg-accent/20" />
-            <span className="text-mono-label text-accent">08 ACTIVE</span>
+          <div className="flex items-baseline justify-between gap-4 mb-8">
+            <h2 className="font-display text-display-md" style={{ color: "var(--gh-text)" }}>Full module inventory</h2>
+            <span className="gh-caption">08 active</span>
           </div>
           <header className="grid grid-cols-12 gap-8 pb-4 mb-2 border-b border-white/20">
             <span className="col-span-3 text-mono-label text-white/55">Module</span>

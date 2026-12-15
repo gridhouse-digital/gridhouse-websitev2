@@ -9,9 +9,9 @@ interface Props {
 }
 
 const TONES: Record<NonNullable<Props["variant"]>, string> = {
-  muted: "text-white/60",
-  accent: "text-accent",
-  white: "text-white",
+  muted: "gh-caption",
+  accent: "gh-caption",
+  white: "gh-caption",
 };
 
 export default function TerminalLabel({

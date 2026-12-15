@@ -21,7 +21,7 @@ export const portableTextComponents: PortableTextComponents = {
       </h4>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="border-l-2 border-accent pl-6 my-8 text-white/60 italic font-light">
+      <blockquote className="my-8 pl-6" style={{ borderLeft: "1px solid var(--gh-line)", color: "var(--gh-text-secondary)" }}>
         {children}
       </blockquote>
     ),
@@ -43,7 +43,7 @@ export const portableTextComponents: PortableTextComponents = {
         href={value?.href}
         target={value?.href?.startsWith("http") ? "_blank" : undefined}
         rel={value?.href?.startsWith("http") ? "noopener noreferrer" : undefined}
-        className="text-accent underline underline-offset-2 hover:text-accent/80 transition-colors"
+        className="gh-link"
       >
         {children}
       </a>

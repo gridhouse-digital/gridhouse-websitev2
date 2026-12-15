@@ -2,7 +2,6 @@ import { useSearchParams } from "react-router-dom";
 import PageHeader from "../components/ui/PageHeader";
 import ContactFormPanel from "../components/ui/ContactFormPanel";
 import StatusBadge from "../components/ui/StatusBadge";
-import TerminalLabel from "../components/ui/TerminalLabel";
 import {
   COMPLIANCE_DEMO_HEADING,
   COMPLIANCE_DEMO_INTEREST,
@@ -32,7 +31,7 @@ export default function ContactPage() {
           </div>
           <aside className="flex flex-col gap-6">
             <article className="border border-white/10 bg-white/[0.02] p-6 flex flex-col gap-4">
-              <TerminalLabel variant="accent">AVAILABILITY</TerminalLabel>
+              <p className="gh-caption">Availability</p>
               <StatusBadge label="Accepting selected projects" variant="active" />
               <p className="text-white/70 text-sm font-normal">
                 We onboard a small number of new engagements per quarter so each
@@ -62,7 +61,7 @@ export default function ContactPage() {
               </a>
             </article>
             <article className="border border-white/10 bg-white/[0.02] p-6 flex flex-col gap-3">
-              <TerminalLabel variant="accent">WHAT HAPPENS NEXT</TerminalLabel>
+              <p className="gh-caption">What happens next</p>
               <ol className="flex flex-col gap-4">
                 {[
                   ["01", "Review within one business day"],

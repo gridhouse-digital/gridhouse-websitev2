@@ -19,13 +19,7 @@ export default function StatusBadge({
     <span
       className={`inline-flex items-center gap-2 text-mono-label text-white/60 ${className}`}
     >
-      <span
-        className={`relative inline-block w-1.5 h-1.5 rounded-full ${DOT[variant]}`}
-      >
-        <span
-          className={`absolute inset-0 rounded-full ${DOT[variant]} animate-pulse-dot`}
-        />
-      </span>
+      <span className={`inline-block w-1.5 h-1.5 rounded-full ${DOT[variant]}`} />
       <span>{label}</span>
     </span>
   );

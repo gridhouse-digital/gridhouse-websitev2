@@ -54,7 +54,7 @@ export default function InsightsPage() {
       <section className="px-4 sm:px-6 md:px-12 py-8 sm:py-10 md:py-12 border-b border-white/10">
         <div className="max-w-rail mx-auto flex flex-wrap gap-2">
           <FilterPill
-            label="ALL"
+            label="All"
             active={active === null}
             onClick={() => setActive(null)}
           />
@@ -103,11 +103,12 @@ function FilterPill({
     <button
       type="button"
       onClick={onClick}
-      className={`text-mono-label px-3 py-2 sm:py-1.5 border transition-colors ${
+      className="min-h-11 px-4 text-sm border"
+      style={
         active
-          ? "bg-accent text-ink border-accent"
-          : "border-white/15 text-white/60 hover:text-white hover:border-white/40"
-      }`}
+          ? { background: "var(--gh-accent)", color: "var(--gh-on-accent)", borderColor: "var(--gh-accent)" }
+          : { background: "transparent", color: "var(--gh-text)", borderColor: "var(--gh-text)", borderWidth: "1.5px" }
+      }
     >
       {label}
     </button>

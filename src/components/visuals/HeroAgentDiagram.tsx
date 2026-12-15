@@ -46,7 +46,7 @@ export default function HeroAgentDiagram({ className = '' }: Props) {
 
         <div className="relative flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-5">
           <div className="flex items-center gap-3">
-            <span className="h-2 w-2 animate-pulse-dot rounded-full bg-accent" />
+            <span className="h-2 w-2 rounded-full bg-accent" />
             <span className="text-mono-label text-white/55">Agent + human control</span>
           </div>
           <span className="text-mono-label text-white/55">Thesis diagram</span>

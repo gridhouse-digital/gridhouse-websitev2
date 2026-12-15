@@ -1,7 +1,5 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import TerminalLabel from "./TerminalLabel";
-import GridRails from "./GridRails";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 
 interface Props {
@@ -11,7 +9,7 @@ interface Props {
   meta?: { label: string; value: string }[];
 }
 
-export default function PageHeader({ label, title, description, meta }: Props) {
+export default function PageHeader({ title, description, meta }: Props) {
   const titleRef = useRef<HTMLHeadingElement | null>(null);
   const reduced = usePrefersReducedMotion();
 
@@ -20,26 +18,25 @@ export default function PageHeader({ label, title, description, meta }: Props) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         titleRef.current,
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1.1, ease: "expo.out" },
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" },
       );
     }, titleRef);
     return () => ctx.revert();
   }, [reduced]);
 
   return (
-    <section className="relative border-b border-white/5 px-4 sm:px-6 md:px-12 py-12 sm:py-14 md:py-20 overflow-hidden">
-      <GridRails />
+    <section className="relative border-b px-4 md:px-12 py-12 md:py-20" style={{ borderColor: "var(--gh-line)" }}>
       <div className="relative max-w-rail mx-auto flex flex-col gap-6">
-        <TerminalLabel variant="accent">{label}</TerminalLabel>
         <h1
           ref={titleRef}
-          className="font-display font-light text-white text-display-lg leading-[1.05] tracking-tight max-w-4xl"
+          className="font-display text-display-lg max-w-4xl"
+          style={{ color: "var(--gh-text)" }}
         >
           {title}
         </h1>
         {description && (
-          <p className="text-white/70 text-body-md font-normal max-w-[62ch]">
+          <p className="gh-lead">
             {description}
           </p>
         )}

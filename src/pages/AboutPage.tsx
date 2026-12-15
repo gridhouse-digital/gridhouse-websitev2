@@ -2,7 +2,6 @@ import { Icon } from "@iconify/react";
 import PageHeader from "../components/ui/PageHeader";
 import SectionHeader from "../components/ui/SectionHeader";
 import CTAButton from "../components/ui/CTAButton";
-import TerminalLabel from "../components/ui/TerminalLabel";
 
 const PRINCIPLES = [
   { id: "01", title: "System before decoration", body: "Architecture and operating logic are decided first — surfaces follow the system, not the other way around." },
@@ -50,7 +49,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="px-6 md:px-12 py-20 border-t border-white/10 bg-tech-grid-32">
+      <section className="px-4 md:px-12 py-16 md:py-24 border-t" style={{ borderColor: "var(--gh-line)" }}>
         <div className="max-w-rail mx-auto flex flex-col gap-10">
           <SectionHeader
             label="OPERATING PRINCIPLES / 02"
@@ -58,9 +57,8 @@ export default function AboutPage() {
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-px bg-white/5">
             {PRINCIPLES.map((p) => (
-              <article key={p.id} className="bg-ink p-6 flex flex-col gap-3">
-                <TerminalLabel variant="accent">/ {p.id}</TerminalLabel>
-                <h3 className="text-white text-base font-display font-light leading-snug">
+              <article key={p.id} className="gh-panel p-6 flex flex-col gap-3">
+                <h3 className="text-base font-display leading-snug" style={{ color: "var(--gh-text)" }}>
                   {p.title}
                 </h3>
                 <p className="text-white/55 text-sm font-normal">{p.body}</p>
@@ -77,7 +75,7 @@ export default function AboutPage() {
           </div>
           <article className="lg:col-span-8 border border-white/10 bg-white/[0.02] p-6 md:p-8 flex flex-col gap-6">
             <div className="flex flex-col gap-1">
-              <span className="text-mono-label text-accent">FOUNDER / GRIDHOUSE DIGITAL</span>
+              <span className="gh-caption">Founder / Gridhouse Digital</span>
               <h3 className="text-white text-display-sm font-display font-light leading-tight">
                 Adeyemi Oyinlola
               </h3>
@@ -107,7 +105,7 @@ export default function AboutPage() {
                 href="https://www.linkedin.com/in/aoyinlola/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-mono-label text-white/55 hover:text-accent transition-colors py-2 -my-2"
+                className="gh-link inline-flex items-center gap-2 min-h-11"
               >
                 <Icon icon="solar:linkedin-linear" className="w-4 h-4" aria-hidden />
                 linkedin.com/in/aoyinlola
@@ -119,8 +117,7 @@ export default function AboutPage() {
 
       <section className="px-6 md:px-12 py-20 border-t border-white/10">
         <div className="max-w-rail mx-auto flex flex-col items-start gap-6">
-          <TerminalLabel variant="accent">CONTACT / 04</TerminalLabel>
-          <h2 className="text-white text-display-md font-display font-light leading-tight max-w-2xl">
+          <h2 className="font-display text-display-md leading-tight max-w-2xl" style={{ color: "var(--gh-text)" }}>
             If the operation is ready, the system can be live within a quarter.
           </h2>
           <CTAButton variant="primary" to="/contact" icon="solar:arrow-right-linear">

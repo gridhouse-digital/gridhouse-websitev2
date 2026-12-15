@@ -9,9 +9,7 @@ const TRANSITION_CLASS = "theme-transition";
 let listeners: Array<() => void> = [];
 
 function currentTheme(): Theme {
-  return document.documentElement.classList.contains(LIGHT_CLASS)
-    ? "light"
-    : "dark";
+  return document.documentElement.classList.contains(LIGHT_CLASS) ? "light" : "dark";
 }
 
 function applyTheme(theme: Theme) {
@@ -21,7 +19,7 @@ function applyTheme(theme: Theme) {
   // transition so it never interferes with normal interactions.
   root.classList.add(TRANSITION_CLASS);
   root.classList.toggle(LIGHT_CLASS, theme === "light");
-  themeColor?.setAttribute("content", theme === "light" ? "#F4F3ED" : "#0F0F0F");
+  themeColor?.setAttribute("content", theme === "light" ? "#F7F7F8" : "#0F0F0F");
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {
@@ -47,7 +45,7 @@ export function useTheme() {
   const theme = useSyncExternalStore<Theme>(
     subscribe,
     currentTheme,
-    () => "dark",
+    () => "light",
   );
   const toggleTheme = useCallback(() => {
     applyTheme(currentTheme() === "light" ? "dark" : "light");
