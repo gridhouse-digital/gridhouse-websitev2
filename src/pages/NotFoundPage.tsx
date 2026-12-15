@@ -1,11 +1,10 @@
 import CTAButton from "../components/ui/CTAButton";
-import TerminalLabel from "../components/ui/TerminalLabel";
 
 export default function NotFoundPage() {
   return (
     <section className="px-6 md:px-12 py-32 min-h-[60vh] flex items-center">
       <div className="max-w-rail mx-auto flex flex-col gap-6">
-        <TerminalLabel variant="accent">SYSTEM / 404</TerminalLabel>
+        <p className="gh-caption">404</p>
         <h1 className="text-white text-display-md font-display font-light leading-tight max-w-2xl">
           That route is offline.
         </h1>

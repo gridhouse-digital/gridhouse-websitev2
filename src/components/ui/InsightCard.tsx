@@ -18,7 +18,7 @@ export default function InsightCard({ insight }: Props) {
       <div className="flex items-center justify-between">
         <span className="text-mono-label text-accent">{insight.category}</span>
         <span className={`text-mono-label ${STATUS_COLORS[insight.status]}`}>
-          {insight.status.toUpperCase()}
+          {insight.status}
         </span>
       </div>
       <h3 className="text-white text-lg font-display font-light leading-snug">
@@ -37,7 +37,7 @@ export default function InsightCard({ insight }: Props) {
   );
 
   const className =
-    "glow-surface group flex flex-col gap-4 p-6 border border-accent/[0.15] bg-white/[0.02] bg-gradient-to-br from-accent/[0.06] to-transparent transition-all duration-400 hover:border-accent/[0.4] hover:shadow-glow-accent-subtle";
+    "gh-panel group flex flex-col gap-4 p-6";
 
   if (insight.slug) {
     return (

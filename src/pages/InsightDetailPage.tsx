@@ -95,7 +95,7 @@ export default function InsightDetailPage() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <span className="text-mono-label text-white/55 animate-pulse">LOADING...</span>
+        <span className="gh-caption">Loading...</span>
       </div>
     );
   }

@@ -32,30 +32,19 @@ interface ExternalLinkProps extends BaseProps {
 type Props = ButtonProps | InternalLinkProps | ExternalLinkProps;
 
 const VARIANTS: Record<Variant, string> = {
-  // Near-black on #FF4500 is 5.56:1; white is only 3.44:1 and fails AA.
-  primary:
-    "bg-accent text-ink hover:bg-accent/90 hover:shadow-glow-accent-subtle focus-visible:ring-2 focus-visible:ring-accent/60",
-  secondary:
-    "border border-white/30 text-white hover:bg-white/5 hover:border-white/60 focus-visible:ring-2 focus-visible:ring-white/40",
-  ghost:
-    "text-white/70 hover:text-white focus-visible:ring-2 focus-visible:ring-white/40",
+  primary: "gh-btn-primary",
+  secondary: "gh-btn-secondary",
+  ghost: "gh-btn-ghost",
 };
 
-const BASE =
-  "group inline-flex items-center gap-2 px-5 py-3.5 min-h-[44px] text-mono-label rounded-none transition-all duration-300 active:translate-y-px outline-none focus-visible:outline-none";
+const BASE = "group gh-btn";
 
 export default function CTAButton(props: Props) {
   const { children, variant = "primary", icon, className = "" } = props;
   const inner = (
     <>
       <span>{children}</span>
-      {icon && (
-        <Icon
-          icon={icon}
-          className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
-          aria-hidden
-        />
-      )}
+      {icon && <Icon icon={icon} className="w-4 h-4" aria-hidden />}
     </>
   );
   const cls = `${BASE} ${VARIANTS[variant]} ${className}`;

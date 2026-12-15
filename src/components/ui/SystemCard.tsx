@@ -21,7 +21,7 @@ export default function SystemCard({
   return (
     <Tag
       ref={ref as RefObject<HTMLDivElement>}
-      className={`glow-surface${tilt ? " magnetic-card" : ""} relative bg-white/[0.02] bg-gradient-to-br from-accent/[0.06] to-transparent border border-accent/[0.15] backdrop-blur-sm transition-all duration-400 hover:border-accent/[0.35] hover:shadow-glow-accent ${className}`}
+      className={`gh-panel relative ${className}`}
     >
       {children}
     </Tag>

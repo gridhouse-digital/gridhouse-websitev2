@@ -43,8 +43,7 @@ export default function WorkPage() {
         <div className="max-w-rail mx-auto flex flex-col gap-10">
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-3">
-              <span className="text-mono-label text-accent">CLIENT WORK</span>
-              <span className="text-mono-label text-white/55">/ {String(clientWork.length).padStart(2, "0")}</span>
+              <h2 className="font-display text-display-sm" style={{ color: "var(--gh-text)" }}>Client work</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {clientWork.map((c) => (
@@ -55,8 +54,7 @@ export default function WorkPage() {
           {rdWork.length > 0 && (
             <div className="flex flex-col gap-6 pt-4 border-t border-white/10">
               <div className="flex items-center gap-3">
-                <span className="text-mono-label text-white/55">INTERNAL R&amp;D</span>
-                <span className="text-mono-label text-white/55">/ {String(rdWork.length).padStart(2, "0")}</span>
+                <h2 className="font-display text-display-sm" style={{ color: "var(--gh-text)" }}>Internal R&amp;D</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {rdWork.map((c) => (

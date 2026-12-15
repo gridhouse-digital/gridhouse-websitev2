@@ -1,8 +1,6 @@
-import { Icon } from "@iconify/react";
 import { Link } from "react-router-dom";
 import type { Product } from "../../data/products";
 import StatusBadge from "./StatusBadge";
-import TerminalLabel from "./TerminalLabel";
 
 interface Props {
   product: Product;
@@ -17,13 +15,10 @@ const LIFECYCLE_VARIANT: Record<Product["lifecycle"], "active" | "muted" | "acce
 
 export default function ProductSystemPanel({ product, cta }: Props) {
   return (
-    <article className="glass-surface glow-surface border border-accent/[0.15] bg-gradient-to-br from-accent/[0.06] to-transparent transition-all duration-400 hover:border-accent/[0.35] hover:shadow-glow-accent-subtle">
-      <header className="flex items-center justify-between border-b border-white/10 px-6 py-3">
+    <article className="gh-panel">
+      <header className="flex items-center justify-between border-b px-6 py-3" style={{ borderColor: "var(--gh-line)" }}>
         <div className="flex items-center gap-3">
-          <TerminalLabel variant="accent">SYSTEM / {product.id}</TerminalLabel>
-          {product.code ? (
-            <span className="text-mono-label text-white/55">[{product.code}]</span>
-          ) : null}
+          {product.code ? <span className="gh-caption">{product.code}</span> : null}
         </div>
         <StatusBadge label={product.status} variant={LIFECYCLE_VARIANT[product.lifecycle]} />
       </header>
@@ -56,44 +51,24 @@ export default function ProductSystemPanel({ product, cta }: Props) {
             <span className="text-mono-label text-accent">Capabilities</span>
             <ul className="mt-3 flex flex-col gap-2">
               {product.capabilities.map((c) => (
-                <li
-                  key={c}
-                  className="flex items-start gap-2 text-sm text-white/80 font-light"
-                >
-                  <Icon
-                    icon="solar:check-circle-linear"
-                    className="w-3.5 h-3.5 mt-0.5 text-accent shrink-0"
-                    aria-hidden
-                  />
-                  <span>{c}</span>
+                <li key={c} className="text-sm" style={{ color: "var(--gh-text)" }}>
+                  {c}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <span className="text-mono-label text-white/55">Integrations</span>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {product.integrations.map((i) => (
-                <li
-                  key={i}
-                  className="text-mono-label text-white/70 border border-white/15 px-2 py-1"
-                >
-                  {i}
-                </li>
-              ))}
-            </ul>
+            <span className="gh-caption">Integrations</span>
+            <p className="mt-2 text-sm" style={{ color: "var(--gh-text)" }}>
+              {product.integrations.join(", ")}
+            </p>
           </div>
         </div>
       </div>
       {cta && (
         <div className="border-t border-white/10 px-6 py-4 flex items-center justify-between">
-          <span className="text-mono-label text-white/55">INTERESTED?</span>
-          <Link
-            to={cta.to}
-            className="text-mono-label text-accent hover:text-accent/80 inline-flex items-center gap-1.5 transition-colors py-2 -my-2"
-          >
+          <Link to={cta.to} className="gh-link inline-flex items-center min-h-11">
             {cta.label}
-            <Icon icon="solar:arrow-right-linear" className="w-3 h-3" aria-hidden />
           </Link>
         </div>
       )}

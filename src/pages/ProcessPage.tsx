@@ -1,7 +1,6 @@
 import { Icon } from "@iconify/react";
 import PageHeader from "../components/ui/PageHeader";
 import ProcessStep from "../components/ui/ProcessStep";
-import TerminalLabel from "../components/ui/TerminalLabel";
 import PageCTA from "../components/ui/PageCTA";
 import { PROCESS_PHASES, AI_DELIVERY_NOTES } from "../data/process";
 
@@ -34,7 +33,7 @@ export default function ProcessPage() {
           </div>
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-20 border border-white/10 bg-white/[0.02] p-6 flex flex-col gap-4">
-              <TerminalLabel variant="accent">AI / IMPACT</TerminalLabel>
+              <p className="gh-caption">AI / impact</p>
               <h3 className="text-white text-display-sm font-display font-light leading-tight">
                 How AI changes the delivery process.
               </h3>

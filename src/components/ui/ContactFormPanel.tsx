@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import CTAButton from "./CTAButton";
-import TerminalLabel from "./TerminalLabel";
 import { COMPLIANCE_DEMO_SERVICE } from "../../data/naming";
 
 const SERVICE_OPTIONS = [
@@ -74,7 +73,7 @@ export default function ContactFormPanel({
   if (status === "success") {
     return (
       <div className="border border-success-deep/30 bg-success-deep/5 p-10 flex flex-col gap-4" role="status" aria-live="polite">
-        <TerminalLabel variant="accent">REQUEST RECEIVED</TerminalLabel>
+        <p className="gh-caption">Request received</p>
         <h3 className="text-white text-display-sm font-display font-light">
           Intake confirmed.
         </h3>
@@ -99,10 +98,6 @@ export default function ContactFormPanel({
       className="border border-white/10 bg-white/[0.02] p-6 md:p-10 flex flex-col gap-6"
       aria-busy={status === "submitting"}
     >
-      <header className="flex items-center justify-end">
-        <span className="text-mono-label text-white/55">FORM / 01</span>
-      </header>
-
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Field name="name" label="Name" required>
           <input id="name" name="name" required maxLength={100} className="field-input" autoComplete="name" />

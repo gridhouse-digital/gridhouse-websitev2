@@ -10,18 +10,17 @@ interface Props {
 }
 
 export default function CaseStudyCard({ caseStudy }: Props) {
-  const className =
-    "glass-surface glow-surface group flex flex-col border border-accent/[0.15] bg-gradient-to-br from-accent/[0.06] to-transparent transition-all duration-400 hover:border-accent/[0.4] hover:shadow-glow-accent-subtle";
+  const className = "gh-panel group flex flex-col";
 
   const inner = (
     <>
       <div className="flex items-center justify-between px-3 py-2 border-b border-white/10 bg-ink-deep">
-        <span className="text-mono-label text-accent">{caseStudy.kind.toUpperCase()}</span>
-        <span className="text-mono-label text-white/55">
-          {caseStudy.displayId ? `/ ${caseStudy.displayId}` : "CASE STUDY"}
+        <span className="gh-caption">{caseStudy.kind}</span>
+        <span className="gh-caption">
+          {caseStudy.displayId ? caseStudy.displayId : "Case study"}
         </span>
       </div>
-      <div className="aspect-video bg-ink-deep bg-tech-grid relative flex items-center justify-center border-b border-white/10 overflow-hidden">
+      <div className="aspect-video relative flex items-center justify-center border-b overflow-hidden" style={{ background: "var(--gh-band-bg)", borderColor: "var(--gh-line)" }}>
         {caseStudy.coverImage ? (
           <img
             src={urlFor(caseStudy.coverImage as SanityImageSource).width(800).height(450).fit("crop").auto("format").url()}
@@ -29,57 +28,38 @@ export default function CaseStudyCard({ caseStudy }: Props) {
             className="absolute inset-0 w-full h-full object-cover"
           />
         ) : (
-          <div className="grid w-full max-w-sm grid-cols-3 gap-px bg-white/10 p-px">
-            {["INPUT", "SYSTEM", "OUTCOME"].map((stage, index) => (
-              <div key={stage} className="bg-ink-deep px-2 py-5 text-center">
-                <span className="text-mono-label text-white/55">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="mt-2 text-mono-label text-white/55">{stage}</p>
-              </div>
-            ))}
-          </div>
+          <p className="gh-caption">Input, system, outcome</p>
         )}
       </div>
       <div className="p-6 flex flex-col gap-4 flex-1">
         {caseStudy.clientLabel && (
-          <span className="text-mono-label text-white/55">{caseStudy.clientLabel.toUpperCase()}</span>
+          <span className="gh-caption">{caseStudy.clientLabel}</span>
         )}
         <h3 className="text-white text-lg font-display font-light leading-snug">
           {caseStudy.title}
         </h3>
         <p className="text-white/70 text-body-sm font-normal">{caseStudy.problem}</p>
         {caseStudy.evidenceBasis && (
-          <p className="border-l border-accent/40 pl-3 text-xs font-normal text-white/60">
-            <span className="block text-mono-label text-accent">Basis</span>
+          <p className="text-sm font-normal" style={{ color: "var(--gh-text-secondary)" }}>
+            <span className="block gh-caption">Basis</span>
             {caseStudy.evidenceBasis}
           </p>
         )}
         {caseStudy.outcomes && caseStudy.outcomes.length > 0 ? (
           <ul className="flex flex-col gap-1.5">
             {caseStudy.outcomes.map((o) => (
-              <li key={o} className="flex items-start gap-2 text-sm font-normal text-white/65">
-                <Icon icon="solar:check-circle-linear" className="w-3.5 h-3.5 mt-0.5 text-accent shrink-0" aria-hidden />
-                <span>{o}</span>
+              <li key={o} className="text-sm font-normal" style={{ color: "var(--gh-text-secondary)" }}>
+                {o}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-white/70 text-body-sm font-normal border-l border-accent/40 pl-3">
+          <p className="text-body-sm font-normal" style={{ color: "var(--gh-text-secondary)" }}>
             {caseStudy.solution}
           </p>
         )}
         <div className="mt-auto flex flex-col gap-3">
-          <ul className="flex flex-wrap gap-2">
-            {caseStudy.stack.map((s) => (
-              <li
-                key={s}
-                className="text-mono-label text-white/60 border border-white/15 px-2 py-1"
-              >
-                {s}
-              </li>
-            ))}
-          </ul>
+          <p className="gh-caption">{caseStudy.stack.join(", ")}</p>
           <div className="flex items-center justify-between border-t border-white/10 pt-3">
             <StatusBadge label={caseStudy.status} variant="active" />
             <Icon

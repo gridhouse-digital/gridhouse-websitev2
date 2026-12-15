@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import TerminalLabel from "./TerminalLabel";
 
 interface Props {
   label?: string;
@@ -10,7 +9,6 @@ interface Props {
 }
 
 export default function SectionHeader({
-  label,
   title,
   description,
   align = "left",
@@ -19,14 +17,11 @@ export default function SectionHeader({
   const alignClass = align === "center" ? "text-center mx-auto max-w-3xl" : "";
   return (
     <header className={`flex flex-col gap-4 ${alignClass} ${className}`}>
-      {label && <TerminalLabel variant="accent">{label}</TerminalLabel>}
-      <h2 className="font-display font-normal text-white text-display-md">
+      <h2 className="font-display font-normal text-display-md" style={{ color: "var(--gh-text)" }}>
         {title}
       </h2>
       {description && (
-        <p className="text-white/70 text-body-md font-normal max-w-[62ch]">
-          {description}
-        </p>
+        <p className="gh-lead">{description}</p>
       )}
     </header>
   );
